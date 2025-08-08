@@ -1,0 +1,21 @@
+version: '3.8'
+
+services:
+  nodeapp1:
+    build: ./app
+    restart: always
+
+  nodeapp2:
+    build: ./app
+    restart: always
+
+  caddy:
+    image: caddy:latest
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile
+    depends_on:
+      - nodeapp1
+      - nodeapp2
